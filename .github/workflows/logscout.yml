@@ -1,0 +1,18 @@
+# Example: copy into your repo as .github/workflows/logscout.yml
+name: LogScout
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  logscout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # needed so the diff against the base branch works
+      - uses: ./                  # or: your-user/logscout@main
+        # with:
+        #   provider: groq        # then add GROQ_API_KEY as a repo secret and pass it via env:
+        # env:
+        #   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

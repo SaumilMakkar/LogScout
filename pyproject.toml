@@ -1,0 +1,20 @@
+[project]
+name = "logscout"
+version = "0.1.0"
+description = "Finds failure points in a Python repo where logging is missing."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["typer>=0.12", "networkx>=3.0", "rich>=13", "anthropic>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+logscout = "logscout.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["logscout"]
